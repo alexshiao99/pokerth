@@ -59,12 +59,16 @@ LocalHand::LocalHand(boost::shared_ptr<EngineFactory> f, GuiInterface *g, boost:
 	// generate cards and assign to board and player - SHORT DECK (36 cards, no 2-5)
 	const int NumCards = 36;
 	int cardsArray[NumCards] = {
-		// Short Deck: Remove 2s, 3s, 4s, 5s (cards 0-15)
-		// Keep only 6s through Aces (cards 16-51)
-		16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-		26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
-		36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
-		46, 47, 48, 49, 50, 51
+		// Short Deck: Remove 2s, 3s, 4s, 5s from each suit
+		// Keep only 6s through Aces (value%13 = 4-12)
+		// Clubs: 6♣-A♣
+		4, 5, 6, 7, 8, 9, 10, 11, 12,
+		// Diamonds: 6♦-A♦  
+		17, 18, 19, 20, 21, 22, 23, 24, 25,
+		// Hearts: 6♥-A♥
+		30, 31, 32, 33, 34, 35, 36, 37, 38,
+		// Spades: 6♠-A♠
+		43, 44, 45, 46, 47, 48, 49, 50, 51
 	};
 	Tools::ShuffleArrayNonDeterministic(cardsArray, NumCards);
 	int tempBoardArray[5];

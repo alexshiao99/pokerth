@@ -4080,10 +4080,11 @@ void LocalPlayer::calcMyOdds()
 		int countAll = 0;
 		int countMy = 0;
 
-		for(i=16; i<49; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-			if(i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
+		for(i=0; i<49; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+			// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+			if((i%13) >= 4 && i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
 				for(j=i+1; j<50; j++) {
-					if(j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
+					if((j%13) >= 4 && j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
 						for(k=j+1; k<51; k++) {
 							if(k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 
@@ -4625,13 +4626,15 @@ void LocalPlayer::flopEngine3()
 	int countAll = 0;
 	int countMy = 0;
 
-	for(i=16; i<49; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-		if(i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
+	for(i=0; i<49; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+		// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+		if((i%13) >= 4 && i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
 			for(j=i+1; j<50; j++) {
-				if(j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
+				if((j%13) >= 4 && j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
 					for(k=j+1; k<51; k++) {
-						if(k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
+						if((k%13) >= 4 && k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 							for(l=k+1; l<52; l++) {
+								if((l%13) >= 4 && l != myCards[0] && l != myCards[1] && l != tempBoardCardsArray[0] && l != tempBoardCardsArray[1] && l != tempBoardCardsArray[2]) {
 								if(l != myCards[0] && l != myCards[1] && l != tempBoardCardsArray[0] && l != tempBoardCardsArray[1] && l != tempBoardCardsArray[2]) {
 
 									countAll++;
@@ -4798,11 +4801,13 @@ void LocalPlayer::turnEngine3()
 	int countAll = 0;
 	int countMy = 0;
 
-	for(i=16; i<49; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-		if(i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
+	for(i=0; i<49; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+		// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+		if((i%13) >= 4 && i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
 			for(j=i+1; j<50; j++) {
-				if(j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
+				if((j%13) >= 4 && j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
 					for(k=j+1; k<51; k++) {
+						if((k%13) >= 4 && k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 						if(k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 
 							countAll++;
@@ -4966,10 +4971,11 @@ void LocalPlayer::riverEngine3()
 	int countAll = 0;
 	int countMy = 0;
 
-	for(i=16; i<49; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-		if(i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
+	for(i=0; i<49; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+		// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+		if((i%13) >= 4 && i != myCards[0] && i != myCards[1] && i != tempBoardCardsArray[0] && i != tempBoardCardsArray[1] && i != tempBoardCardsArray[2]) {
 			for(j=i+1; j<50; j++) {
-				if(j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
+				if((j%13) >= 4 && j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
 
 					countAll++;
 

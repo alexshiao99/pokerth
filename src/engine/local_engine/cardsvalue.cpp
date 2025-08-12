@@ -677,10 +677,11 @@ std::vector< std::vector<int> > CardsValue::calcCardsChance(GameState beRoID, in
 	break;
 	case GAME_STATE_FLOP: {
 
-		for(i=16; i<51; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-			if(i!=cards[0] && i!=cards[1] && i!=cards[2] && i!=cards[3] && i!=cards[4]) {
+		for(i=0; i<52; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+			// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+			if((i%13) >= 4 && i!=cards[0] && i!=cards[1] && i!=cards[2] && i!=cards[3] && i!=cards[4]) {
 				for(j=i+1; j<52; j++) {
-					if(j!=cards[0] && j!=cards[1] && j!=cards[2] && j!=cards[3] && j!=cards[4]) {
+					if((j%13) >= 4 && j!=cards[0] && j!=cards[1] && j!=cards[2] && j!=cards[3] && j!=cards[4]) {
 						cards[5] = i;
 						cards[6] = j;
 						(chance[0][cardsValue(cards,0)/100000000])++;
@@ -698,8 +699,9 @@ std::vector< std::vector<int> > CardsValue::calcCardsChance(GameState beRoID, in
 	break;
 	case GAME_STATE_TURN: {
 
-		for(i=16; i<52; i++) { // SHORT DECK: Start from card 16 (6 of clubs)
-			if(i!=cards[0] && i!=cards[1] && i!=cards[2] && i!=cards[3] && i!=cards[4] && i!=cards[5]) {
+		for(i=0; i<52; i++) { // SHORT DECK: Check all cards but skip 2s, 3s, 4s, 5s
+			// Skip cards with value 0,1,2,3 (2s, 3s, 4s, 5s)
+			if((i%13) >= 4 && i!=cards[0] && i!=cards[1] && i!=cards[2] && i!=cards[3] && i!=cards[4] && i!=cards[5]) {
 				cards[6] = i;
 				(chance[0][cardsValue(cards,0)/100000000])++;
 				sum++;
