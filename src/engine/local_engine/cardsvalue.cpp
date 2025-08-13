@@ -349,7 +349,7 @@ int CardsValue::cardsValue(int* cards, int* position)
 	// Straight Flush Ausnahme: SHORT DECK Wheel A-6-7-8-9
 	for(j1=0; j1<3; j1++) {
 		// 5 Karten gleiche Farbe ?
-		if(array[j1][0] == array[j1+1][0] && array[j1][0] == array[j1+2][0] && array[j1][0] == array[j1+3][0] && array[j1][0] == array[j1+4][0]) {
+		if(array[j1][1]-5==array[j2][1] && array[j2][1]-1==array[j2+1][1] && array[j2+1][1]-1==array[j2+2][1] && array[j2+2][1]-1==array[j2+3][1] && array[j1][0]==array[j2+2][0] && array[j1][0]==array[j2+3][0]) {
 			for(j2=j1+1; j2<4; j2++) {
 				// Check for A-6-7-8-9 straight flush (Ace high, then 6-7-8-9)
 				if(array[j1][1]==12 && array[j2][1]==4 && array[j2+1][1]==5 && array[j2+2][1]==6 && array[j2+3][1]==7 && array[j1][0]==array[j2][0] && array[j1][0]==array[j2+1][0] && array[j1][0]==array[j2+2][0] && array[j1][0]==array[j2+3][0]) {
@@ -496,7 +496,7 @@ int CardsValue::cardsValue(int* cards, int* position)
 				for(j4=j3+1; j4<7; j4++) {
 					for(j5=j4+1; j5<7; j5++) {
 						// Check for A-6-7-8-9 straight (Ace high, then 6-7-8-9)
-						if(array[j1][1]==12 && array[j2][1]==4 && array[j3][1]==5 && array[j4][1]==6 && array[j5][1]==7) {
+						if(array[j1][1]-5==array[j2][1] && array[j2][1]-1==array[j2+1][1] && array[j2+1][1]-1==array[j2+2][1] && array[j2+2][1]-1==array[j2+3][1] && array[j1][0]==array[j2+2][0] && array[j1][0]==array[j2+3][0]) {
 							if(position) {
 								// Position-Array fuellen
 								position[0] = array[j1][2];
