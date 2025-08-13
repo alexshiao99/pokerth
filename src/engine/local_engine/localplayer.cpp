@@ -4635,7 +4635,7 @@ void LocalPlayer::flopEngine3()
 						if((k%13) >= 4 && k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 							for(l=k+1; l<52; l++) {
 								if((l%13) >= 4 && l != myCards[0] && l != myCards[1] && l != tempBoardCardsArray[0] && l != tempBoardCardsArray[1] && l != tempBoardCardsArray[2]) {
-								if(l != myCards[0] && l != myCards[1] && l != tempBoardCardsArray[0] && l != tempBoardCardsArray[1] && l != tempBoardCardsArray[2]) {
+									if(l != myCards[0] && l != myCards[1] && l != tempBoardCardsArray[0] && l != tempBoardCardsArray[1] && l != tempBoardCardsArray[2]) {
 
 									countAll++;
 
@@ -4650,6 +4650,7 @@ void LocalPlayer::flopEngine3()
 
 									if(tempMyCardsValue>=tempOpponentCardsValue) countMy++;
 
+									}
 								}
 							}
 						}
@@ -4808,7 +4809,7 @@ void LocalPlayer::turnEngine3()
 				if((j%13) >= 4 && j != myCards[0] && j != myCards[1] && j != tempBoardCardsArray[0] && j != tempBoardCardsArray[1] && j != tempBoardCardsArray[2]) {
 					for(k=j+1; k<51; k++) {
 						if((k%13) >= 4 && k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
-						if(k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
+							if(k != myCards[0] && k != myCards[1] && k != tempBoardCardsArray[0] && k != tempBoardCardsArray[1] && k != tempBoardCardsArray[2]) {
 
 							countAll++;
 
@@ -4820,6 +4821,7 @@ void LocalPlayer::turnEngine3()
 							tempOpponentCardsValue = CardsValue::cardsValue(tempOpponentCardsArray,0);
 
 							if(tempMyCardsValue>=tempOpponentCardsValue) countMy++;
+							}
 						}
 					}
 				}
@@ -5152,3 +5154,4 @@ unsigned LocalPlayer::getTimeSecSinceLastRemoteAction() const
 {
 	return m_lastRemoteActionTimer.elapsed().total_seconds();
 }
+
